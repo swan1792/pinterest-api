@@ -1,3 +1,7 @@
-export const pin = (req, res) => {
-  res.json("hello this is pin controller");
-};
+import Pin from "../models/pin.model.js";
+
+export const getPins = async(req,res) => {
+  const pins = await Pin.find().limit(21);
+  res.status(200).json(pins);
+}
+

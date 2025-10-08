@@ -6,11 +6,17 @@ import userRoute from "./routes/user.route.js";
 import pinRoute from "./routes/pin.route.js";
 import commentRoute from "./routes/comment.route.js";
 import boardRoute from "./routes/board.route.js";
-import { connectDB } from './utils/connectDB.js';
+import connectDB from "./utils/connectDB.js";
+import cors from 'cors';
 
 
 const app = express();
 
+app.use(cors({
+    origin: process.env.CLIENT_URL,
+    methods: ["GET","POST","PUT","DELETE"],
+    credentials: true,
+}));
 app.use(express.json());
 
 //connecting database
